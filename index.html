@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Fors · Roon</title>
+<meta name="description" content="Michael Fors: product owner, analyst and lifelong listener. A portfolio for the Principal Product Manager role at Roon.">
+<meta name="theme-color" content="#161616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct, a little self-deprecating; an expert talking to experts.
+   IDEA: the page behaves like a Roon artist page: blurred header art, round portrait, credits, releases, a now-playing bar.
+   PICTURE: the purple-lit listening room as the header backdrop; the signal chain drawn as the system actually runs.
+   COLOUR and TYPE: Roon's charcoal app ground, grey surfaces, and the app's own violet-blue (#5F63CF) for buttons and accents; light serif titles (Newsreader, standing in for Grifo) over Nunito Sans.
+   LAYOUT: one centred 1160px column, full-bleed header, sections in app order, transport bar pinned to the bottom. */
+:root{color-scheme:dark;--bg:#161616;--s1:#1f1f1f;--s2:#29292b;--line:#34343a;--ink:#ececee;--mute:#a4a4ae;--dim:#7c7c86;--acc:#8d8ef9;--btn:#5f63cf;--serif:"Newsreader","Iowan Old Style",Palatino,Georgia,serif;--sans:"Nunito Sans","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);overflow-x:clip;padding-bottom:64px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:26px}
+p{margin:0 0 14px;max-width:68ch}strong{font-weight:700;color:#fff}
+a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.kicker{color:var(--mute);font-size:15px;margin-bottom:10px}
+.lede{font-size:19px;color:#d6d6dc;max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:4px;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.btn:hover{background:#7276e0;color:#fff}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.ghost:hover{background:var(--s2);color:#fff}
+.op{display:inline-block;font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-left:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(22,22,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-family:var(--serif);font-size:22px;color:#fff;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:8px 10px;border-radius:4px}
+.nav a:hover,.nav a.on{color:#fff;background:var(--s2)}
+.top .btn{min-height:38px;padding:7px 14px;font-size:15px;flex:none}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:8px}.nav{order:3;flex-basis:100%}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Michael Fors</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#why">Why Roon</a><a href="#work">Product work</a><a href="#music">Music</a><a href="#room">The Listening Room</a><a href="#ai">Built with AI</a><a href="#credits">Experience</a>
+  </nav>
+  <a class="btn" href="Michael-Fors-Resume-Roon.pdf" target="_blank" rel="noopener">Résumé</a>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,120px) 0 clamp(48px,6vw,80px)}
+.hero .bg{position:absolute;inset:0;background:url(images/room-overview.jpg) center 40%/cover;filter:blur(2px) saturate(1.15);opacity:.55;transform:scale(1.03)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 18%,rgba(22,22,24,.82) 52%,rgba(22,22,24,.35)),linear-gradient(0deg,var(--bg),transparent 40%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.face{width:clamp(130px,17vw,200px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.5)}
+.roles{color:#cfcfd6;font-size:16px;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,6vw,64px);color:#fff;margin-bottom:18px}.hero h1 span{display:block}
+.hero .lede{margin-bottom:26px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.where{color:var(--mute);font-size:15px;margin-top:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:30px;color:#fff;line-height:1.1}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero::after{background:linear-gradient(0deg,var(--bg) 30%,rgba(22,22,24,.7))}}
+</style>
+<section class="hero" id="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="face" src="images/headshot.jpg" alt="Portrait of Michael Fors" width="200" height="200">
+    <div>
+      <div class="roles">Product owner by trade · Analyst by nature · Audiophile by compulsion</div>
+      <h1><span>Music matters.</span> <span>So does its metadata.</span></h1>
+      <p class="lede">I owned Apple's Full Material Disclosure platform for six years: a supplier-facing portal and the internal compliance engine behind it. Twenty-plus years in the music scene, ten in hi-fi, and a Roon lifetime member since May 2017.</p>
+      <div class="ctas">
+        <a class="btn" href="Michael-Fors-Resume-Roon.pdf" target="_blank" rel="noopener">Download Résumé (PDF)</a>
+        <a class="btn ghost" href="mailto:dimension11@protonmail.com">Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/m-fors/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="where">San Francisco · remote, US Pacific · dimension11@protonmail.com</div>
+      <div class="stats">
+        <div><b>6+ years</b>owning one platform</div>
+        <div><b>51</b>releases after the redesign</div>
+        <div><b>~2,400</b>users at 900+ suppliers</div>
+        <div><b>Since 2017</b>listening in Roon daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pov{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.pov h2{margin-bottom:16px}
+.pts{display:grid;gap:2px}
+.pt{background:var(--s1);padding:20px 22px;border-radius:6px}
+.pt h3{font-size:21px;color:#fff;margin-bottom:6px}.pt p{margin:0;color:#d2d2d8}
+.bets ul{margin:6px 0 0;padding-left:18px;color:#d2d2d8}.bets li{margin:0 0 10px}.bets li:last-child{margin:0}.bets li::marker{color:var(--acc)}.bets b{color:#fff;font-weight:600}
+.trust{margin-top:18px;color:var(--mute);border-left:2px solid var(--acc);padding-left:16px}
+.pov>div:first-child{position:sticky;top:90px;align-self:start}
+@media(max-width:820px){.pov{grid-template-columns:1fr}.pov>div:first-child{position:static}}
+</style>
+<section class="band" id="why"><div class="wrap pov">
+  <div>
+    <div class="kicker">Why Roon</div>
+    <h2>Roon replaced the generic tracklist with a meaningful way to connect with digital music.</h2>
+    <p class="lede" style="margin-top:16px">Album art gets the stage, and a track on Qobuz or a FLAC file on my own server look and feel the same. That unified experience is just the first of many reasons why Roon is how I listen at home, and with Roon ARC whenever I'm out.<br>I tried Audirvana once and never went back.</p>
+  </div>
+  <div class="pts">
+    <div class="pt"><h3>Who it's for</h3><p>People who believe music is essential, not background noise: record collectors, DJs and clubbers, superfans, and those who can't help but read the liner notes.</p></div>
+    <div class="pt"><h3>The next decade's serious listener</h3><p>They discover music in DJ sets, concerts, and weekly internet shows like John Digweed's <em>Transitions</em>, then struggle to bring it home into a single collection. Releases, tracklists, and Bandcamp purchases live outside any number of players and streaming services. Roon should be the place where that discovery lives.</p></div>
+    <div class="pt"><h3>Where it should go</h3><p>Make Roon the home for discovery that starts both inside and outside the app. Keep its own discovery features easy to find. Help Radio learn each listener's taste more deeply, on every device they use, and make Roon the place where people hear their next favorite song for the first time.</p></div>
+    <div class="pt bets"><h3>Four long-term bets</h3>
+      <ul>
+        <li><b>Everything plays together.</b> RAAT, AirPlay, and Sonos zones grouped and in sync, without friction. Today Roon only groups zones that use the same protocol, which is exactly where whole-home listening breaks down, including in my own home.</li>
+        <li><b>A price the next listener can say yes to.</b> Most people who would love Roon don't yet see what it does that their streaming app can't, and at today's price, too many never stay long enough to find out. Part of that is how Roon presents itself; part is the price of admission. I'd work on both: show new listeners what Roon really offers, and test lower-cost paths, measured by trial-to-paid conversion and retention, without devaluing what current members pay for.</li>
+        <li><b>Remote listening that's secure by default.</b> Roon ARC reaches home through port forwarding, often set up automatically with UPnP, a protocol many security-minded users keep switched off. Roon already documents a port-free option through Tailscale, but it takes extra steps. I'd make the secure path the simple one: remote access that needs no open ports and is as easy to set up as ARC is today.</li>
+        <li><b>A bigger audience, built on the rest.</b> Easier to afford and easier to set up means more people discover what Roon does better than anyone, and Roon grows without leaving its core listeners behind.</li>
+      </ul></div>
+    <p class="trust">Growth shouldn't cost the trust of people already paying. The quality bar, including how quickly defects get fixed, matters as much as anything on the roadmap.</p>
+  </div>
+</div></section>
+
+<style>
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:end;margin-bottom:34px}
+.intro p{margin:0;color:var(--mute);max-width:56ch}
+.rel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:30px 0;border-top:1px solid var(--line)}
+.cover{aspect-ratio:1;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45);position:sticky;top:84px}
+.cover b{font-family:var(--serif);font-weight:300;font-size:46px;line-height:1}
+.cover span{font-size:13px;opacity:.85}
+.c1{background:#455491}.c2{background:linear-gradient(110deg,#333269,#432642 60%,#3a1a19)}.c3{background:#2a5aaa}.c4{background:#c14c44}
+.rel h3{color:#fff;margin-bottom:4px}
+.meta{color:var(--mute);font-size:15px;margin-bottom:16px}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl li>span{color:var(--acc);font-weight:600;font-size:15px;padding-top:1px}
+.tl li p{margin:0;color:#d6d6dc}
+.aside{margin-top:14px;color:var(--mute);font-size:15px}
+@media(max-width:720px){.rel{grid-template-columns:1fr}.cover{position:static;max-width:180px}.tl li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="intro">
+    <div><div class="kicker">Product work</div><h2>Releases</h2></div>
+    <p>Business-to-business products, not consumer apps: a supplier portal, the compliance engine behind it, and one piece of hardware. Real users, real adoption fights, and years of living with my own decisions.</p>
+  </div>
+
+  <article class="rel">
+    <div class="cover c1"><span>Apple · 2014–2021</span><b>v1 → 51</b><span>FMD platform</span></div>
+    <div>
+      <h3>From 90-day tester to product owner</h3>
+      <div class="meta">Apple Full Material Disclosure platform · co-led redesign, then 51 releases</div>
+      <ul class="tl">
+        <li><span>Problem</span><p>Collecting material-compliance data from Apple's supply chain was convoluted, error-prone, and labor-intensive.</p></li>
+        <li><span>Users</span><p>About 2,400 people at more than 900 supplier companies collecting and submitting data through the portal, and Apple's compliance team working in both systems. Built and run by a business team of 2 full-time employees and 3–5 contractors, with an IT development and QA team of 3–5 full-time employees and more than a dozen on-site and offshore contractors.</p></li>
+        <li><span>What I decided</span><p>Reimagine the process rather than just digitize one that was far from ideal. I co-led the v1.0 redesign alongside the program manager, then prioritized roughly 1,000 fixes and enhancements against engineering capacity and competing user groups. "No" from me usually meant "not yet": high-impact changes were expedited, and lower-priority updates got deferred (sometimes indefinitely).</p></li>
+        <li><span>What shipped</span><p>After the redesign I led 3 major, 17 minor, and 31 patch releases (51 in total), on cycles from 1–2 weeks to several months. I designed key features, developed processes, and helped solve most of the strategic and urgent problems our team faced over six and a half years. I also wrote and ran the UAT test cases, ensured launch readiness, and published internal and external release notes for every major and minor release.</p></li>
+        <li><span>Result</span><p>Roughly 10x faster end-to-end processing and roughly 10x fewer data-quality issues and revision requests. Along the way, the system handled data for 30,000+ parts and 100,000+ test reports. I designed the material library and created most of its roughly 20,000 records before launch; my team added more as needed.</p></li>
+      </ul>
+      <p class="aside">In my first week of testing I filed more issues than any of the 20 other people in the room, and wondered whether they'd let me stay the full three months.</p>
+    </div>
+  </article>
+
+  <article class="rel">
+    <div class="cover c2"><span>Apple · FMD portal</span><b>Black plastic</b><span>Material library</span></div>
+    <div>
+      <h3>The material library: metadata that works</h3>
+      <div class="meta">Material nomenclature, library, and validation tools</div>
+      <ul class="tl">
+        <li><span>Problem</span><p>Suppliers named materials however they liked. My favorite repeat offender was "black plastic," declared as nothing but polycarbonate and carbon black.</p></li>
+        <li><span>Users</span><p>Supplier submitters, and the Apple reviewers who had to validate and make sense of their data.</p></li>
+        <li><span>What I decided</span><p>Stop accepting free-form names. I argued the existing process was unacceptable and designed a system that enforced structured, five-part material names: a top-level category first, which set the four attributes that followed. For plastics, those were exact manufacturer, product name, grade, and color code. All of them had to pass the system's checks before a supplier could submit. Substance-level content came from a separate process we also designed and managed. The trade-off was real: hard to build, and it took significant negotiation and education before suppliers fully adopted and embraced it.</p></li>
+        <li><span>What shipped</span><p>A comprehensive material nomenclature and library tool suite, with creation, request, validation, multi-level data merge, and metadata enrichment. Underneath it sits a classification system covering more than half a dozen material types and dozens of sub-types, proprietary and commodity alike, with every name held to the same five-part structure. Settling it took weeks of research, discussion, and negotiation with peers and leadership.</p></li>
+        <li><span>Result</span><p>Consistent, reliable material data, and a major share of the roughly 10x drop in data-quality issues. The Roon parallel is obvious to me: get the metadata right and everything downstream improves.</p></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="rel">
+    <div class="cover c3"><span>Apple · FMD portal</span><b>1,000+</b><span>Test reports, imported once</span></div>
+    <div>
+      <h3>Test reports, imported once</h3>
+      <div class="meta">Automated test-report scanning and reuse</div>
+      <ul class="tl">
+        <li><span>Problem</span><p>Suppliers sent test reports as huge compressed folder structures, with piles of data files referenced in spreadsheets, and several parties (including my team) had to review them by hand to confirm compliance. A complex part could come with hundreds of test reports, often more than 1,000, in a single submission.</p></li>
+        <li><span>Users</span><p>Every reviewer in the chain, including internal compliance staff, and the vast majority of part and material suppliers.</p></li>
+        <li><span>What I decided</span><p>Treat a test report as a reusable object, not an attachment. Same trade-off as the library: a big change that suppliers had to be convinced to use, and one that was almost universally welcomed once they did.</p></li>
+        <li><span>What shipped</span><p>Import a report once; the portal scans it for content and metadata, links it to both the relevant library material and the parts containing it, then lets the supplier reuse it from then on without repeating the process.</p></li>
+        <li><span>Result</span><p>Far more efficient review, far less repeat work, and probably the single biggest contributor to the roughly 10x gains in speed and accuracy.</p></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="rel">
+    <div class="cover c4"><span>Hardware · 2020–2023</span><b>1,300 strands</b><span>Fiber-optic cable</span></div>
+    <div>
+      <h3>A fiber-optic cable, shipped</h3>
+      <div class="meta">Designed by me, sold through a small, specialized hi-fi component manufacturer</div>
+      <ul class="tl">
+        <li><span>Problem</span><p>The manufacturer linked two optical transceivers in its products with standard 1.0 mm plastic fiber, the same kind used in economy TOSLINK cables. It worked, but there was no premium option.</p></li>
+        <li><span>Users</span><p>The manufacturer and its customers.</p></li>
+        <li><span>What I decided</span><p>Try a multi-core polymer fiber with 1,300 much finer strands fused into one structure, on the theory that less modal dispersion inside the fiber might mean better sound downstream. I had a prototype made and tested it myself before I sent it to the owner.</p></li>
+        <li><span>What shipped</span><p>He heard the improvement and ordered dozens of units, in several lengths, on multiple occasions, to resell as a premium option. Talks for another order are underway.</p></li>
+        <li><span>Result</span><p>Judged by ear, not by measurement. That's how the hobby works, and it's also why I'd want real data before trusting my ears on a product decision.</p></li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.mus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chips span{background:var(--s2);border-radius:20px;padding:5px 13px;font-size:15px;color:#e0e0e6}
+.listen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.listen div{font-size:13px;color:var(--mute);background:var(--s1);border-radius:4px;padding:12px 14px}
+.listen .wide{grid-column:1/-1}
+.meta-fig{margin:22px 0 0;cursor:zoom-in}.meta-fig img{width:100%;height:auto;border-radius:4px;display:block}.meta-fig figcaption{font-size:14px;color:var(--mute);padding-top:8px}
+@media(max-width:480px){.listen{grid-template-columns:repeat(2,minmax(0,1fr))}}.listen b{display:block;font-family:var(--serif);font-weight:300;font-size:28px;color:#fff;line-height:1.1}
+.best{margin-top:22px;padding:20px 22px;background:var(--s1);border-radius:6px}
+.best p{margin:0}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:40px}
+.shots figure{margin:0;position:relative;cursor:zoom-in}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .35s}
+.shots figure:hover img,.shots figure:focus-within img{filter:none}
+.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;border-radius:0 0 4px 4px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-family:var(--serif);font-size:17px;line-height:1.15;color:#fff}
+@media(max-width:820px){.mus{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="music"><div class="wrap">
+  <div class="kicker">Music</div>
+  <h2 style="margin-bottom:26px">Twenty years on both sides of the booth.</h2>
+  <div class="mus">
+    <div>
+      <p>I DJed around San Francisco from 2008 to 2010, mostly as half of a duo called Chaostructure, at Ruby Skye, 1015 Folsom, Otis, and smaller venues. The main flavors were progressive, deep, and tech house with a splash of techno, mostly performed in Ableton Live; I've experimented with Traktor more recently.</p>
+      <p>I'm a hobbyist producer in Ableton Live. I've built two home studios: Sunset Studio at my first place in SF (2008), and later Oakdale Studio. Nothing released worth mentioning yet, though I plan to change that and find more time for production.</p>
+      <p>About 300 records in the collection, growing slowly because of space constraints. The turntable, a Pro-Ject Debut Carbon RecordMaster HiRes, lives in the living room system and sends its signal over TOSLINK into a reclocking stage. No phono preamp needed, and the output gets all the benefits of my tuned digital setup.</p>
+      <div class="listen">
+        <div><b>1,853</b>artists</div><div><b>3,596</b>albums</div><div><b>35,112</b>tracks</div><div><b>41</b>composers</div>
+        <div class="wide"><b>91h 35m</b>listened in Roon over the last four weeks</div>
+      </div>
+      <p style="margin:6px 0 0;color:var(--dim);font-size:13px">From my Roon Home screen, December 2026</p>
+      <p style="margin-top:14px;color:var(--mute);font-size:15px">Local files live on my Roon Server (which I still think of as the Core). When something is available in more than one place, I prefer local, then Qobuz, then Tidal.</p>
+    </div>
+    <div>
+      <p>Mostly focused on electronic music: house, techno, breaks, jungle, ambient D&amp;B, dance rock, trip-hop, experimental, and electronica. Not to mention some pop, rock, R&amp;B, jazz, and alternative.</p>
+      <p><strong>Depeche Mode</strong> is still my favorite band, and <strong>John Digweed</strong> my favorite DJ: I listen to every album, compilation, and weekly episode of <em>Transitions</em>. <strong>Sasha</strong> mattered enormously in my formative years, especially around the release of <em>Involver</em>.</p>
+      <div class="kicker" style="margin-top:18px">Always in rotation</div>
+      <div class="chips"><span>Massive Attack</span><span>Zero 7</span><span>The Chemical Brothers</span><span>Jamiroquai</span><span>Kruder &amp; Dorfmeister</span><span>Underworld</span><span>Daft Punk</span><span>Kraak &amp; Smaak</span><span>Crazy P</span><span>Four Tet</span><span>Groove Armada</span></div>
+      <div class="kicker">Newer favorites</div>
+      <div class="chips"><span>Jungle</span><span>Neil Frances</span><span>DRAMA</span></div>
+      <p style="color:var(--mute);font-size:15px">The list keeps getting longer and more diverse.</p>
+      <div class="best"><p>The best progressive house set I've heard: <strong>Dave Seaman b2b Nick Warren</strong> at Shine, Winter Music Conference, Miami, 2012.</p></div>
+      <figure class="meta-fig" data-src="images/roon-cristina-lazic.jpg" data-cap="Cristina Lazic's artist page in Roon, with the photo I submitted (her official press shot)">
+        <img src="images/roon-cristina-lazic.jpg" alt="Cristina Lazic's artist page in Roon" width="1188" height="520" loading="lazy">
+        <figcaption>Roon's metadata has a bit of me in it, too: Cristina Lazic's artist page had no photo until I submitted her official press shot, and Roon's team approved it.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="shots" id="shots"></div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
+.gal figure{flex:0 0 auto;margin:0;scroll-snap-align:start;cursor:zoom-in}
+.gal img{height:clamp(220px,34vw,380px);width:auto;border-radius:4px;display:block}
+.gal figcaption{font-size:13px;color:var(--mute);padding-top:6px;max-width:100%}
+.galbar{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px;gap:12px}
+.galbar h3{font-size:22px;color:#fff}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:#fff;font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--s2)}
+</style>
+<section class="band" id="room"><div class="wrap">
+  <div class="intro">
+    <div><div class="kicker">The Listening Room</div><h2>Modified more times than I should admit.</h2></div>
+    <p>A digital and analog chain I keep refining, sourced from Roon, on a loft balcony set up for soundstage depth.</p>
+  </div>
+  <div class="galbar"><h3>The system today</h3><div class="arrows"><button type="button" data-g="now" data-d="-1" aria-label="Previous photos">‹</button><button type="button" data-g="now" data-d="1" aria-label="Next photos">›</button></div></div>
+  <div class="gal" id="g-now"></div>
+
+<style>
+.chain{margin-top:52px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.flow{display:grid;gap:0;justify-items:stretch}
+.node{background:var(--s1);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.node small{display:block;color:var(--acc);font-weight:600;font-size:13px;margin-bottom:2px}
+.node b{font-weight:600;color:#fff}
+.node em{font-style:normal;color:var(--mute);font-size:14px;display:block}
+.node.key{border-color:#4b4cb0;background:#1f1f33}
+.ar{height:26px;display:flex;justify-content:center;align-items:center;color:var(--dim);font-size:13px;gap:8px}
+.ar::before{content:"";width:1px;height:100%;background:var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.steps span{font-size:12.5px;background:var(--s2);border-radius:3px;padding:2px 7px;color:#d0d0d6}
+.facts{display:grid;gap:18px}
+.facts h3{font-size:22px;color:#fff;margin-bottom:6px}
+.facts p{margin:0;color:#d2d2d8}
+@media(max-width:860px){.chain{grid-template-columns:1fr}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+  <div class="chain">
+    <div>
+      <h3 style="color:#fff;margin-bottom:6px">Signal chain</h3>
+      <p style="color:var(--mute);font-size:15px">Source to speakers. Not one USB cable in either path: solid adapters, filters, and re-clockers only.</p>
+      <div class="flow" aria-label="Signal chain diagram">
+        <div class="node"><small>Sources</small><b>Qobuz · Tidal · local files</b><em>Local library stored on the Roon Server</em></div>
+        <div class="ar"></div>
+        <div class="node key"><small>Roon Server</small><b>sonicTransporter i5</b><em>Fiber-optic network to any endpoint that takes a RAAT, AirPlay, or Sonos stream</em></div>
+        <div class="ar"></div>
+        <div class="two">
+          <div class="node"><small>Endpoint 1 · Roon Ready</small><b>Sonore opticalRendu</b><div class="steps"><span>Core Power USBe Perfect</span><span>USB A&gt;B adapter</span><span>iFi iPurifier3</span></div><em style="margin-top:6px">USB into the DDC</em></div>
+          <div class="node"><small>Endpoint 2 · "Douk U2-Pro" zone</small><b>M1 Max MacBook Pro</b><div class="steps"><span>Würth passive USB filter</span><span>iFi iSilencer+</span><span>Core Power USBe Perfect</span><span>UpTone USPCB A&gt;B</span><span>iFi iPurifier3</span><span>Douk Audio U2 Pro</span></div><em style="margin-top:6px">I2S over HDMI into the DDC</em></div>
+        </div>
+        <div class="ar"></div>
+        <div class="node"><small>Digital-to-digital converter</small><b>Audio-GD DI-25HE</b></div>
+        <div class="ar">I2S · custom Audiolund Xtreme Silver HDMI</div>
+        <div class="node key"><small>DAC</small><b>Audio-GD R-27 HE</b></div>
+        <div class="ar">Core Power Diamond XLR</div>
+        <div class="node"><small>Tube preamp</small><b>Zesto Audio Leto Ultra II</b></div>
+        <div class="ar"></div>
+        <div class="two">
+          <div class="node key"><small>Speakers · XLR</small><b>Abacus Mirra 14</b><em>Active monitors, no separate amp</em></div>
+          <div class="node"><small>Subwoofers · RCA</small><b>Two Syzygy SLF820</b><em>Audio Art IC-3 SE2</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="facts">
+      <div><h3>Power and noise</h3><p>Every low-voltage DC digital device runs on custom linear regulators fed by lithium-ion battery packs or linear supplies. AC goes through IsoTek, Furman, and AudioQuest conditioners. The network is fiber, end to end. I went USB-cable-free after testing several expensive USB cables (up to $500 a meter) and hearing every one of them make things worse.</p></div>
+      <div><h3>DSP</h3><p>In Roon's DSP engine I upsample to power-of-2 PCM rates up to 384 kHz with smooth, minimum-phase filters. I A/B against DSD256 now and then, but in Roon it sounds worse to me than it did with HQPlayer, and it costs far more processing, so PCM wins (for now). When I had access to a sonicTransporter i9, I ran DSD512 from HQPlayer for more than three years. I also used convolution room correction, which is on hold for now because my filters were built for an earlier room, and rebuilding them is next.</p></div>
+      <div><h3>The room</h3><p>A balcony in a two-story loft, about 12.5 × 16 ft. The open side is behind the speakers, on purpose: it gives the soundstage more depth. I listen standing at the desk, about 4.5 ft from each tweeter (which sounds much better than it looks on paper), or from the couch against the back wall, about 9 ft away. No acoustic treatment for now, since it's a temporary home. At my last place I used a mix of Auralex foam and GIK Acoustics hybrid diffusion/absorption panels.</p></div>
+      <div><h3>Day to day</h3><p>Roon runs whenever I'm doing focused work at the desk, with the macOS app usually filling one of my four displays. Elsewhere in the apartment, the iPhone or iPad is the remote, and I stream to the Sonos zones downstairs. I let Radio run when a queue ends and I don't know what to add next. I open Discover when I have no idea what I want to hear (besides something new).</p></div>
+    </div>
+  </div>
+
+  <div class="galbar"><h3>How it got here</h3><div class="arrows"><button type="button" data-g="past" data-d="-1" aria-label="Previous photos">‹</button><button type="button" data-g="past" data-d="1" aria-label="Next photos">›</button></div></div>
+  <div class="gal" id="g-past"></div>
+
+<style>
+.ideas{margin-top:56px}
+.ideas>h3{color:#fff;margin-bottom:6px}
+.icards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.ic{background:var(--s1);border-radius:6px;padding:22px;display:flex;flex-direction:column}
+.ic h4{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.15;margin:0 0 12px;color:#fff}
+.ic p{font-size:16px;color:#d2d2d8}
+.ic .m{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.ic .m b{color:var(--acc);font-weight:600}
+@media(max-width:900px){.icards{grid-template-columns:1fr}}
+</style>
+  <div class="ideas">
+    <h3>Three ideas from my own listening</h3>
+    <p style="color:var(--mute);font-size:15px">Ideas to test, not features I'm assuming Roon should ship.</p>
+    <div class="icards">
+      <div class="ic"><h4>Radio feedback on every device</h4><p>Radio has handed me near-perfect picks before, and I still remember the artists I found that way. I want those moments to happen far more often. On the desktop I can rate the Radio track that's playing and say why I didn't like it; on my iPhone I can only rate the next track, which usually means a song I don't know yet. The idea: the same current-track rating and feedback menu on the phone.</p><p class="m"><b>What I'd measure:</b> share of Radio tracks rated per platform, skip rate, and Radio session length. My hypothesis, to test rather than assume: more feedback from phones gives better picks.</p></div>
+      <div class="ic"><h4>Roon Ready you can trust</h4><p>A certification badge should keep its promise after the firmware updates. The idea: anonymized playback-reliability signals per certified device and firmware version, so regressions get flagged to Roon and the partner early, and buyers can see recent reliability. I learned this firsthand: a Roon Ready streamer I bought kept dropping streams, so I isolated the problem and sent logs to the manufacturer myself.</p><p class="m"><b>What I'd measure:</b> dropout rate per device and firmware, time from regression to fix, and support tickets tied to partner hardware.</p></div>
+      <div class="ic"><h4>DSP control from your phone</h4><p>I like to test and tune DSP where it matters: the listening position. But the iPhone app only toggles DSP features on and off. The idea: full DSP settings in the mobile app, plus saved presets with quick, level-matched A/B switching.</p><p class="m"><b>What I'd measure:</b> preset creation and switching, support questions about DSP, and how long DSP users stay subscribed and keep DSP engaged.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.slot{border-radius:6px;padding:28px;background:#455491;color:#fff}
+.slot h3{font-size:34px;color:#fff;margin-bottom:8px}
+.slot li{color:#e6e8f5!important}
+.pill{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.slot ul{margin:10px 0 0;padding-left:18px;color:#d2d2d8}.slot li{margin:6px 0}
+@media(max-width:820px){.ai{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ai"><div class="wrap ai">
+  <div>
+    <div class="kicker">Built with AI</div>
+    <h2>Set to Session</h2>
+    <p class="lede" style="margin-top:16px">A concept Roon feature that turns a DJ set or live show into music you can keep.</p>
+    <p>Before the show, it shows what you already own from the lineup. After the set, you paste the tracklist, and each track is sorted: in your library, on Qobuz or Tidal, where to buy it, or unreleased ID. Then you get a saved playlist and a match rate.</p>
+  </div>
+  <div class="slot">
+    <span class="pill">In progress · being built with Claude Code</span>
+    <h3>Coming soon</h3>
+    <p style="margin:0">The prototype and a one-page product memo will land here.</p>
+    <ul><li>Before the show: lineup → what you own, what's new, and a prep playlist</li><li>After the set: tracklist → library, streaming, where to buy, or ID → saved playlist and match rate</li><li>Ongoing: follow artists, labels, and venues</li></ul>
+  </div>
+</div></section>
+
+<style>
+.cred{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:start}
+.jobs{list-style:none;margin:16px 0 0;padding:0}
+.jobs li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.jobs .y{color:var(--mute);font-size:15px;white-space:nowrap}
+.jobs b{color:#fff;font-weight:600}.jobs p{margin:4px 0 0;color:#cfcfd6;font-size:16px}
+.contact{background:var(--s1);border-radius:8px;padding:26px}
+.contact h3{color:#fff;margin-bottom:12px}
+.contact .ctas{margin-top:18px}
+@media(max-width:820px){.cred{grid-template-columns:1fr}}
+@media(max-width:480px){.jobs li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="credits"><div class="wrap cred">
+  <div>
+    <div class="kicker">Experience</div>
+    <h2>Credits</h2>
+    <ul class="jobs">
+      <li><span class="y">2021–2026</span><div><b>Google</b> · Product Material Compliance Consultant<p>Designed a unified data model connecting products, parts, suppliers, materials, and chemical substances across Google's consumer electronics portfolio.</p></div></li>
+      <li><span class="y">2014–2021</span><div><b>Apple</b> · Product Manager / Business Systems Analyst, Material Compliance Systems<p>Grew from a 90-day testing contract to sole business systems analyst and lead product manager for the FMD platform.</p></div></li>
+      <li><span class="y">2013–2014</span><div><b>VMware</b> · Project Manager, Infrastructure Platforms<p>Coordinated the migration of hundreds of servers across dozens of teams, with tracking that made thousands of tasks visible at a glance.</p></div></li>
+      <li><span class="y">2011–2013</span><div><b>NetApp</b> · Cutover Management Lead<p>Ran release cutovers for a global CRM platform integrated with Oracle ERP, Salesforce, and SAP.</p></div></li>
+    </ul>
+    <div class="kicker" style="margin-top:30px">Education</div>
+    <p>University of California, Riverside · Mechanical Engineering coursework</p>
+  </div>
+  <div class="contact" id="contact">
+    <h3>Let's talk about where Roon goes next.</h3>
+    <p style="color:#d2d2d8">San Francisco, open to remote.</p>
+    <p>Email: <a href="mailto:dimension11@protonmail.com">dimension11@protonmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/m-fors/" target="_blank" rel="noopener">linkedin.com/in/m-fors</a></p>
+    <div class="ctas"><a class="btn" href="Michael-Fors-Resume-Roon.pdf" target="_blank" rel="noopener">Download Résumé (PDF)</a></div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--dim);font-size:14px}
+footer p{max-width:none;margin:0}
+</style>
+<footer><div class="wrap"><p>Independent portfolio. Not affiliated with or endorsed by Roon Labs or HARMAN. Roon is a trademark of its owner. Photos by Michael Fors.</p></div></footer>
+
+<style>
+.np{position:fixed;left:0;right:0;bottom:0;z-index:30;height:60px;background:rgba(18,18,20,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 max(3vw,14px)}
+.np img{width:40px;height:40px;border-radius:3px;object-fit:cover}
+.np .t{flex:0 1 auto;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .t b{display:block;font-weight:600;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.np .t span{font-size:13px;color:var(--mute)}
+.wave{flex:1;height:26px;display:flex;align-items:center;gap:2px}
+.wave i{flex:1;background:#4a4a52;border-radius:1px;min-width:1px}
+.wave i.on{background:var(--acc)}
+.np .zone{font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.np .zone{display:none}.np{gap:12px}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,8,10,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:82vh;border-radius:4px}
+.lb p{color:#d6d6dc;margin:12px 0 0;text-align:center}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:#fff;font-size:22px;cursor:pointer}
+</style>
+<div class="np" aria-hidden="true">
+  <img src="images/headshot.jpg" alt="">
+  <div class="t"><b id="npT">Music matters. So does its metadata.</b><span>Michael Fors</span></div>
+  <div class="wave" id="wave"></div>
+  <div class="zone">Zone: m-fors.github.io</div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" id="lbX" aria-label="Close">×</button><img id="lbI" alt=""><p id="lbC"></p></div>
+
+<script>
+{
+const now=[
+ ["room-overview.jpg","The system today: Abacus Mirra 14 monitors and Syzygy subs, with the Audio-GD stack (DDC + DAC) and Zesto preamp between them"],
+ ["speaker-isolation-platform.jpg","A speaker isolation platform I designed and built"],
+ ["subwoofer-suspension.jpg","Subwoofer suspension, also my own build"],
+ ["zesto-leto-1.jpg","Zesto Audio Leto Ultra II tube preamp"],
+ ["desk-roon-setup.jpg","How I run Roon at the desk"]];
+const past=[
+ ["past-first-tube-amp.jpg","My first tube headphone amp"],
+ ["past-first-iems.jpg","My first in-ear monitors (Noble Audio)"],
+ ["past-system-a-1.jpg","The main system, 2018"],
+ ["past-system-a-2.jpg","The main system, 2021"],
+ ["past-system-a-3.jpg","The main system, 2024"],
+ ["studio-sunset.jpg","Sunset Studio, my first home studio in SF (2008)"],
+ ["studio-oakdale.jpg","Oakdale Studio, at my previous place"]];
+const shots=[
+ ["dj-ruby-skye-2008.jpg","DJing at Ruby Skye, SF (2008)"],
+ ["wmc-miami-2012.jpg","Shine, Winter Music Conference, Miami (2012)"],
+ ["sasha-digweed-factory93.jpg","Sasha & Digweed, Factory 93, LA"],
+ ["air-masonic-2024.jpg","Air, The Masonic, SF (2024)"],
+ ["kruder-dorfmeister-midway-2018.jpg","Kruder & Dorfmeister, The Midway, SF (2018)"],
+ ["nin-oakland-2025.jpg","Nine Inch Nails, Oakland Arena (2025)"],
+ ["davies-symphony-hall.jpg","Davies Symphony Hall, SF"],
+ ["oregon-eclipse-2017.jpg","Oregon Eclipse festival (2017)"]];
+const fig=([f,c])=>`<figure data-src="images/${f}" data-cap="${c.replace(/"/g,'&quot;')}"><img src="images/${f}" alt="${c.replace(/"/g,'&quot;')}" loading="lazy"><figcaption>${c}</figcaption></figure>`;
+document.getElementById('g-now').innerHTML=now.map(fig).join('');
+document.getElementById('g-past').innerHTML=past.map(fig).join('');
+document.getElementById('shots').innerHTML=shots.map(fig).join('');
+
+document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>{
+  const g=document.getElementById('g-'+b.dataset.g);g.scrollBy({left:(+b.dataset.d)*g.clientWidth*0.8,behavior:'smooth'});
+}));
+document.querySelectorAll('.gal').forEach(g=>{g.tabIndex=0;g.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:(e.key==='ArrowRight'?1:-1)*g.clientWidth*0.8,behavior:'smooth'})}})});
+
+const lb=document.getElementById('lb'),lbI=document.getElementById('lbI'),lbC=document.getElementById('lbC');
+document.addEventListener('click',e=>{const f=e.target.closest('figure[data-src]');if(!f)return;
+  lbI.src=f.dataset.src;lbI.alt=f.dataset.cap;lbC.textContent=f.dataset.cap;lb.classList.add('open');document.getElementById('lbX').focus()});
+const close=()=>lb.classList.remove('open');
+document.getElementById('lbX').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const wave=document.getElementById('wave'),N=64;
+wave.innerHTML=Array.from({length:N},(_,i)=>`<i style="height:${Math.round(30+60*Math.abs(Math.sin(i*1.7)*Math.cos(i*.37)))}%"></i>`).join('');
+const bars=[...wave.children];
+const prog=()=>{const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);const k=Math.round(p*N);bars.forEach((b,i)=>b.classList.toggle('on',i<k))};
+addEventListener('scroll',prog,{passive:true});prog();
+
+const titles={top:"Music matters. So does its metadata.",why:"Why Roon",work:"Product work",music:"Music",room:"The Listening Room",ai:"Built with AI: Set to Session",credits:"Experience and contact"};
+const npT=document.getElementById('npT'),links=[...document.querySelectorAll('.nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;npT.textContent=titles[id]||'';links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(titles).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+}
+</script>
+</body>
+</html>
