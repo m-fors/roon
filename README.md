@@ -14,4 +14,4 @@ A one-page portfolio for the Principal Product Manager role at Roon (HARMAN).
 Edit or replace a file, then upload it to this repository with the same name. GitHub Pages republishes within a minute or two.
 
 ## Notes
-Independent portfolio. Not affiliated with or endorsed by Roon Labs or HARMAN. Roon is a trademark of its owner. All photos are by Michael Fors. All rights reserved.
+Independent portfolio. Not affiliated with or endorsed by Roon Labs or HARMAN. Roon is a trademark of its owner. Photos are by Michael Fors unless noted. All rights reserved.
