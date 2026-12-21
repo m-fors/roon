@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I built this · Sets and Events · Michael Fors</title>
+<meta name="description" content="How Michael Fors built the Sets and Events concept prototype for Roon with Claude and Claude Code.">
+<meta name="theme-color" content="#161616">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://m-fors.github.io/roon/how-i-built-this/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#161616;--s1:#1f1f1f;--line:#34343a;--ink:#ececee;--mute:#a4a4ae;--acc:#8d8ef9;--btn:#5f63cf;--serif:"Newsreader","Lora","Iowan Old Style",Palatino,Georgia,serif;--sans:"Nunito Sans","Source Sans 3","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:40px max(5vw,20px) 64px}
+a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.back{font-size:15px;text-decoration:none;color:var(--mute)}.back:hover{color:var(--ink)}
+.kicker{margin:36px 0 6px;font-size:13px;letter-spacing:.1em;color:var(--mute)}
+h1,h2{font-family:var(--serif);font-weight:300;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,7vw,58px)}
+h2{font-size:28px;margin:40px 0 12px}
+.meta{margin:10px 0 0;color:var(--mute);font-size:16px}
+.meta b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none}
+.primary{background:var(--btn);color:#fff}.primary:hover{background:#6f73df;color:#fff}
+.secondary{border:1px solid var(--line);color:var(--ink)}.secondary:hover{border-color:var(--mute);color:#fff}
+.print-links{display:none}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}li{margin:0 0 8px}
+strong{font-weight:700;color:#fff}
+.term{font-weight:600;color:#fff}
+.sep{color:var(--mute);margin:0 4px}
+.appendix{margin-top:56px;padding-top:8px;border-top:1px solid var(--line)}
+.appendix h2{margin-top:28px}
+.appendix h3{font:700 17px/1.4 var(--sans);margin:22px 0 8px;color:#fff}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+@media print{
+  @page{size:letter;margin:0}
+  html{background:#fff;color-scheme:light}
+  :root{--ink:#1c1c1e;--mute:#55555c;--acc:#4b4fb8}
+  body{background:#fff;color:var(--ink);font-size:10pt;line-height:1.3;font-weight:400}
+  .wrap{max-width:none;padding:0.45in 0.55in;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .back,.actions{display:none}
+  .kicker{margin:0 0 2pt;font-size:8pt;color:var(--mute)}
+  h1{font-size:22pt}
+  h2{font-size:13pt;font-weight:400;margin:7pt 0 2pt;color:#2d2f8f}
+  .meta{font-size:9.5pt;margin-top:3pt}
+  .meta b{color:var(--ink)}
+  .print-links{display:block;font-size:9.5pt;color:var(--mute);margin:3pt 0 0}
+  .print-links a{color:var(--acc);text-decoration:none}
+  p{margin:0 0 4pt}ul,ol{margin:0 0 4pt;padding-left:14pt}li{margin:0 0 2pt}
+  strong{color:#000}
+  .term{font-weight:600;color:#000}
+  h2,h3{break-after:avoid}li,p{break-inside:avoid}
+  .appendix{margin-top:14pt;border-top:0.5pt solid #ccc;padding-top:6pt}
+  .appendix h2{margin-top:4pt}
+  .appendix h3{font-size:10.5pt;margin:8pt 0 3pt;color:#000}
+  footer{margin-top:12pt;padding-top:6pt;font-size:8.5pt;border-top:0.5pt solid #ccc}
+  footer a{color:var(--acc);text-decoration:none}
+}
+
+.body h2{font-size:26px}
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="../">&larr; Michael Fors &middot; Portfolio for Roon</a>
+<div class="kicker">HOW I BUILT THIS</div>
+<h1>How I built this</h1>
+<p class="meta"><b>Sets and Events</b> (working title: Set to Session) &middot; December 2026</p>
+<div class="actions"><a class="btn primary" href="../concept-prototype/">Open the prototype</a><a class="btn secondary" href="../memo/">Read the product memo</a></div>
+<div class="body">
+<p>Sets and Events (working title: Set to Session) is a concept prototype I built with Claude in December 2026. I'm not a developer. I've spent my career writing requirements for other people's code, and this was my first time directing an AI coding tool.</p>
+<h2>How I split the work</h2>
+<p>I ran it the way I'd run a small product team:</p>
+<ul>
+<li><strong>Claude, in chat, as the business side:</strong> requirements, decisions, and reviews. Every decision went into a written spec and a decisions log, so nothing lived only in a conversation.</li>
+<li><strong>Claude Code as the engineering team:</strong> it built the prototype in plain HTML, CSS, and JavaScript, read the spec at the start of every session, and logged what it did at the end, including my prompts, word for word.</li>
+<li><strong>Me in the middle,</strong> making the calls: what to build, what to cut, and what "done" means.</li>
+</ul>
+<h2>How it went</h2>
+<ul>
+<li><strong>Session 1 (4 Dec):</strong> about three hours and five prompts for a working three-screen skeleton. Claude Code clicked through its own build and fixed six bugs along the way.</li>
+<li><strong>Then I stopped building and planned.</strong> After a week of changes, I realized I'd skipped a step I'd never skip at work: seeing the whole flow before building more. So we drew wireframes of every screen, compared them with Roon's own screens, and rewrote the spec around one milestone, with priorities for what could slip.</li>
+<li><strong>Session 2 (17–19 Dec): the main build.</strong> Sets (My Sets, New Set, Set detail) and Events (My Events, Event detail, and two auto-generated mixes), built step by step with a click-through review after each group. I collected screenshots of Roon's own menus, dialogs, and toasts, so the prototype's would behave the same way. Change requests came from testing, and each one went into the spec before it was built.</li>
+<li><strong>Session 3 (20 Dec): finishing touches.</strong> A short "How to use this demo" dialog for first-time visitors, and an accessibility pass: every icon-only button got a name a screen reader can announce, checked by script on every screen.</li>
+<li><strong>Session 4 (21 Dec): the last review round.</strong> I tested every screen again as a first-time member would, which changed where the prototype starts: on New Set, empty, because no new member would start with a set already imported.</li>
+</ul>
+<p>Sessions 2–4 ran across five days, in between reviews and testing.</p>
+<h2>Checking the work</h2>
+<p>The speed was the easy part. The useful part was catching what was wrong:</p>
+<ul>
+<li>A stat labeled "New artists" was actually counting tracks. That was my rename, based on a wrong guess about what the number meant. A review of the spec against the code caught it, and now every count has to match its label.</li>
+<li>The first build called library tracks "Owned." Streaming tracks aren't owned, so the prototype counts them as "in my library," as Roon does.</li>
+<li>Claude Code invented a detail for a sample track ("played in her last 3 sets") that nothing in the concept could know. It's gone.</li>
+<li>The same albums were "only sold as downloads" on one screen and streamable on another. The fix was a rule, not a patch: availability belongs to releases, and a track counts as To buy only if no streaming release contains it.</li>
+<li>Claude Code once told me a feature wasn't built. It was; its search had cut off its own results. I knew because I'd tested it myself.</li>
+<li>Pressing Return in the Save dialog closed it without saving: the browser treated Cancel as the default button. Found in my own testing, not by the automated checks.</li>
+<li>Every number on screen is calculated from the data, never typed in, and was checked to add up before anything was built.</li>
+<li>I collected Roon's own wording screen by screen and found a few inconsistencies, such as "my library" and "your library," and "Remove" and "Delete" for the same action. The prototype follows Roon; the inconsistencies are on my list to raise.</li>
+</ul>
+<h2>Where I chose not to use AI</h2>
+<ul>
+<li><strong>Artwork:</strong> covers are drawn in code. Real album art belongs to labels and artists.</li>
+<li><strong>Data:</strong> synthetic and labeled as fictional, rather than real data I couldn't verify in time.</li>
+<li><strong>Scope:</strong> every cut was my decision.</li>
+</ul>
+<h2>What I'd do differently</h2>
+<p>Plan the whole flow before the first line of code. AI makes building cheap, which makes it tempting to skip the step that tells you what to build.</p>
+</div>
+<p class="foot">Independent portfolio. Not affiliated with or endorsed by Roon Labs or HARMAN. Visits are counted anonymously with GoatCounter, without cookies.</p>
+</main>
+<script data-goatcounter="https://maven.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

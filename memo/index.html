@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sets and Events · Product memo · Michael Fors</title>
+<meta name="description" content="Sets and Events (working title: Set to Session): a product memo for Roon by Michael Fors, with a concept prototype.">
+<meta name="theme-color" content="#161616">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://m-fors.github.io/roon/memo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#161616;--s1:#1f1f1f;--line:#34343a;--ink:#ececee;--mute:#a4a4ae;--acc:#8d8ef9;--btn:#5f63cf;--serif:"Newsreader","Lora","Iowan Old Style",Palatino,Georgia,serif;--sans:"Nunito Sans","Source Sans 3","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:40px max(5vw,20px) 64px}
+a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.back{font-size:15px;text-decoration:none;color:var(--mute)}.back:hover{color:var(--ink)}
+.kicker{margin:36px 0 6px;font-size:13px;letter-spacing:.1em;color:var(--mute)}
+h1,h2{font-family:var(--serif);font-weight:300;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,7vw,58px)}
+h2{font-size:28px;margin:40px 0 12px}
+.meta{margin:10px 0 0;color:var(--mute);font-size:16px}
+.meta b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none}
+.primary{background:var(--btn);color:#fff}.primary:hover{background:#6f73df;color:#fff}
+.secondary{border:1px solid var(--line);color:var(--ink)}.secondary:hover{border-color:var(--mute);color:#fff}
+.print-links{display:none}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}li{margin:0 0 8px}
+strong{font-weight:700;color:#fff}
+.term{font-weight:600;color:#fff}
+.sep{color:var(--mute);margin:0 4px}
+.appendix{margin-top:56px;padding-top:8px;border-top:1px solid var(--line)}
+.appendix h2{margin-top:28px}
+.appendix h3{font:700 17px/1.4 var(--sans);margin:22px 0 8px;color:#fff}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+@media print{
+  @page{size:letter;margin:0}
+  html{background:#fff;color-scheme:light}
+  :root{--ink:#1c1c1e;--mute:#55555c;--acc:#4b4fb8}
+  body{background:#fff;color:var(--ink);font-size:10pt;line-height:1.3;font-weight:400}
+  .wrap{max-width:none;padding:0.45in 0.55in;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .back,.actions{display:none}
+  .kicker{margin:0 0 2pt;font-size:8pt;color:var(--mute)}
+  h1{font-size:22pt}
+  h2{font-size:13pt;font-weight:400;margin:7pt 0 2pt;color:#2d2f8f}
+  .meta{font-size:9.5pt;margin-top:3pt}
+  .meta b{color:var(--ink)}
+  .print-links{display:block;font-size:9.5pt;color:var(--mute);margin:3pt 0 0}
+  .print-links a{color:var(--acc);text-decoration:none}
+  p{margin:0 0 4pt}ul,ol{margin:0 0 4pt;padding-left:14pt}li{margin:0 0 2pt}
+  strong{color:#000}
+  .term{font-weight:600;color:#000}
+  h2,h3{break-after:avoid}li,p{break-inside:avoid}
+  .appendix{margin-top:14pt;border-top:0.5pt solid #ccc;padding-top:6pt}
+  .appendix h2{margin-top:4pt}
+  .appendix h3{font-size:10.5pt;margin:8pt 0 3pt;color:#000}
+  footer{margin-top:12pt;padding-top:6pt;font-size:8.5pt;border-top:0.5pt solid #ccc}
+  footer a{color:var(--acc);text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="../">‹ Michael Fors · Roon</a>
+
+<p class="kicker">PRODUCT MEMO</p>
+<h1>Sets and Events</h1>
+<p class="meta"><b>Working title: Set to Session</b> · Michael Fors · December 18, 2026</p>
+<p class="print-links">Concept prototype: <a href="https://m-fors.github.io/roon/concept-prototype/">m-fors.github.io/roon/concept-prototype</a> · This memo online: <a href="https://m-fors.github.io/roon/memo/">m-fors.github.io/roon/memo</a></p>
+<div class="actions">
+<a class="btn primary" href="../concept-prototype/">Open the concept prototype</a>
+<a class="btn secondary" href="Sets-and-Events-memo-v1.pdf">Download PDF</a>
+</div>
+
+<h2>Summary</h2>
+<p>The next generation of avid listeners enjoy music mostly in two places: at home and at live shows. They travel to concerts, clubs, and festivals, joining other fans to hear the artists they love, and discover new ones as part of the journey. What's missing is a bridge between those experiences and Roon: one built with Sets and Events.</p>
+<ul>
+<li><strong>Sets bring the last show home.</strong> Import a set's tracklist, and Roon shows what's already in the library, what can be added from TIDAL or Qobuz, what can be bought, and what's still unidentified. Save spins the set into a playlist.</li>
+<li><strong>Events keep the next show in view.</strong> Upcoming dates in a city each member chooses, for their library artists and others they may like, all listed in one place.</li>
+</ul>
+<p>Together, they create a loop between music heard at home and at shows, all in Roon.</p>
+
+<h2>Sets</h2>
+<p>Paste or import a tracklist and create a set. Roon checks the library first, then the streaming services connected to the member's Roon Server (following their Streaming Content Preferences), then selected stores, and sorts each track into <span class="term">My tracks</span>, <span class="term">Streaming</span>, <span class="term">To buy</span>, or <span class="term">Unidentified</span>. A match rate shows how much of the set is available in Roon (7 of 12 tracks, or 58%, in the prototype's sample), and Save creates a playlist from the set's playable tracks, in order.</p>
+<p>Created sets live in My Sets, with match rates that update as previously unidentified tracks are found.</p>
+<p>A set often can't reach 100% without bought files, for example when a label sells a release only as a download before it reaches streaming (Beatport exclusives among them). That gap is deliberate, and it's why item 2 is on the roadmap below.</p>
+
+<h2>Events</h2>
+<p>Roon already shows upcoming concerts at the bottom of artist pages. In my experience, they appear for some artists and not others, and come and go between visits, sometimes the same day. The data seems to be there; the display isn't dependable (possibly something specific to my setup). Members have also asked for years to see shows for their whole library in one view. Fixing the display is step one.</p>
+<p>Events lists upcoming shows in the member's chosen city, in two sections: Artists in my library and Similar artists. Each event opens to its lineup, which artists are already in the library and which aren't yet, and a mix to get ready for the show, prepared like Roon's Daily Mix.</p>
+
+<h2>Why it matters</h2>
+<ul class="labeled">
+<li><strong>A feedback loop</strong> <span class="sep">|</span> Going to shows is fun, and that's what keeps it turning: Events lead members to shows, shows to Sets, Sets to bigger libraries, and bigger libraries back to Events.</li>
+<li><strong>Growth without loss</strong> <span class="sep">|</span> New features that add value for a new audience and take nothing away from current members. Something more, nothing less.</li>
+<li><strong>New discovery signals</strong> <span class="sep">|</span> DJs play music by producers many of their fans have never heard of. Sets surface those connections, so fans with shared taste can discover each other's blind spots, and artists who should share crowds finally do. These signals could also strengthen Roon Radio.</li>
+</ul>
+
+<h2>Roadmap (ranked)</h2>
+<ol>
+<li><strong>Unidentified tracks</strong> <span class="sep">|</span> Capture a clip at the show, and a track nobody can name yet stays in the set as Unidentified. Roon re-checks it automatically against new releases until it's found.</li>
+<li><strong>Buy in Roon</strong> <span class="sep">|</span> Bandcamp and Beatport integrations, so purchases download straight to the Roon Server and land in the library in a few clicks, without leaving Roon. Importing a member's Beatport Track ID history would bring IDs captured at the show straight into Sets.</li>
+<li><strong>More data, more events</strong> <span class="sep">|</span> Fill coverage gaps with sources like Bandsintown and Resident Advisor, and let members help fill what's left through Valence.</li>
+</ol>
+
+<h2>Measuring success</h2>
+<p>Sets and Events are built for listeners Roon doesn't reach yet, so success means new members, not just adoption among current ones.</p>
+<ul>
+<li><strong>Primary:</strong> trial-to-paid conversion for new members who create a set or use Events in their trial, compared with those who don't.</li>
+<li><strong>Leading signals:</strong> sets created in a trial's first week, median match rate, and weekly plays of set and mix playlists.</li>
+<li><strong>Guardrail:</strong> retention of current paying members holds steady.</li>
+</ul>
+
+<h2>Privacy and trust</h2>
+<p>Roon's privacy policy already keeps library data on each member's Roon Server and says analytics are generally sent without personal information. Sets and Events build on that foundation: history stays local and deletable; members, not GPS, choose their city; anything shared is opt-in, de-identified, and counted only in groups above a minimum size.</p>
+<p>No one sees who went to an event.</p>
+
+<section class="appendix">
+<h2>Appendix</h2>
+
+<h3>Supporting metrics</h3>
+<ul>
+<li><strong>Acquisition:</strong> new trials whose first actions include creating a set or opening Events; and, in a short onboarding question, how many new members say Sets or Events brought them to Roon.</li>
+<li><strong>Activation:</strong> time from trial start to first set; share of new members who save a set or a mix as a playlist.</li>
+<li><strong>Match quality:</strong> median match rate per set; share of Unidentified tracks later found by a re-check.</li>
+<li><strong>Library growth:</strong> tracks added to the library per set; once stores are integrated, purchases per set.</li>
+<li><strong>Engagement:</strong> weekly plays of set and mix playlists; events opened per member per month.</li>
+<li><strong>Retention:</strong> 90-day retention of members who use Sets or Events, compared with those who don't.</li>
+</ul>
+
+<h3>Risks</h3>
+<ul>
+<li><strong>Tracklist data:</strong> the largest sources have no open API that I know of, so URL import would need a licensing partnership, or a different approach altogether (see Roadmap detail).</li>
+<li><strong>Event data:</strong> coverage is strongest for big shows and popular artists, and thinner for everything else, especially outside major cities. Each provider brings its own terms.</li>
+<li><strong>False track IDs:</strong> a confident wrong match is worse than an honest "Unidentified," so members confirm what today's recognition apps claim to have found.</li>
+<li><strong>Partners:</strong> store integrations and Track ID import depend on agreements with Bandcamp and Beatport.</li>
+</ul>
+
+<h3>Roadmap detail</h3>
+<p><strong>Unidentified tracks, two ways.</strong> The conventional route is to partner: gather tracklist data that's spread across a dozen sites today. The other route is newer. Recognition built for DJ sets has improved quickly. Beatport's Track ID, built with the AI recognition platform seeqnc, launched in May 2026. In my own testing, recently launched web tools such as Traklyst and CrateWire identify most tracks in long SoundCloud and Mixcloud mixes within minutes. If small teams can do this, Roon and HARMAN can build something better. That opens a bolder option: a <strong>Roon Recognition Engine</strong>.</p>
+<ul>
+<li><strong>How it would work:</strong> a member captures a short clip in Roon ARC, it's kept on their Roon Server, and Roon matches it against new releases until the track is found.</li>
+<li><strong>Why build rather than partner:</strong> tracklist data is scattered and incomplete, and stitching it together would mean several new partnerships that may be costly and hard to justify. Building gives Roon control over the experience and over how its privacy principles apply, from the first line, and a capability no streaming service offers avid listeners today.</li>
+<li><strong>What it would take:</strong> a licensed reference catalog to match against. That's the hard part, and the reason to start with partners and build where they fall short.</li>
+<li><strong>Privacy requirements:</strong> match on audio fingerprints, not raw audio; keep clips short and stored only on the member's devices or Roon Server; delete them once a track is confirmed; respect venue recording rules.</li>
+<li><strong>Later:</strong> members at the same show could pool fingerprints of the same moment, to test whether more samples mean faster, more accurate matches.</li>
+</ul>
+<p>The spectrum of what's possible is broader than ever, constrained mostly by imagination and the will to pursue ideas that were impractical until recently. The goal is the same one behind Sets and Events: bring in a new generation of passionate, outgoing music fans who haven't yet discovered what Roon has to offer.</p>
+
+<h3>Near term</h3>
+<ul>
+<li><strong>More ways in:</strong> tracklist import from .csv and JSON, and separate fields for a set's artist, venue, and performance date.</li>
+<li><strong>Notifications:</strong> could Roon's in-app Notifications panel carry Re-check results and reminders for upcoming events?<br>I couldn't find published documentation on how Roon uses it today, so this is a question for the team.</li>
+<li><strong>Artist and Lineup mixes:</strong> my instinct is to favor an artist's recent releases, but the Roon team knows its algorithms and members' listening best.</li>
+<li><strong>SoundCloud and Mixcloud in Roon:</strong> Sets rebuild a set's tracklist from the library. Playing the continuous mix itself in Roon (a separate idea on my site) would complement it, not replace it.</li>
+</ul>
+</section>
+
+<footer>
+<p>Concept prototype, not affiliated with Roon Labs or HARMAN. All artists, events, venues, and releases are fictional.</p>
+<p><a href="../how-i-built-this/">How I built this</a> · <a href="../">Michael Fors · Roon</a></p>
+</footer>
+</main>
+<script data-goatcounter="https://maven.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

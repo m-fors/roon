@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set to Session prototype</title>
+  <!-- Favicon: G5 mark in white on a rounded #5F63CF tile. PNG 32px fallback first, SVG last (preferred where supported). -->
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABbklEQVR42mNgQALxyedlgLgdiM8C8X8q47NQs2UYsAGgRAwQf6SBxegYZEcMNsv/0xnHIAf7xwFwwEdwdEDj5f8A4XYGGiU4ohMmwwBaDsajDhjcDmjvuv1/z77X/0+dfv//4KE3/2fOfvA/Of0CTvUgOZAakFqQHpBekBkkOyCn4PL/y1c+/ccG3r779b+u8QaGHpAYSA4bAJkFMpMoB4B88eDhN7DGHbtewTVm5Fz6v2jJ4//fvv0B46ra63A9IDZMHKQGpBbmEZAZIAAyE1voYThg9dpnYA0gGpuLQT79/fsf2Lcwx92+8wUshi1kCJmJ4YAnT7//f/nyB954mzD5HthAkMUgX4H4hOIaZCbIbIIOAAFQIiKUemG+Onr8HVGpHWQmCFDNASAMshxfdJHlAFKiABTsoGgAAZAYVaKA1EQIwiA21RLhgGfDAS+IBkVRPFobjjgHDHijdMCb5QPbMRnwrtmg6JwOZPccAF2Be7ZR0x2YAAAAAElFTkSuQmCC">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235F63CF'/%3E%3Cg transform='translate%28-0.500 15.750%29 scale%280.5417%29'%3E%3Cpath d='M54.52 36.53 L50.29 41.57 A18 18 0 1 1 50.29 18.43 L69.71 41.57 A18 18 0 1 0 69.71 18.43 L67.18 21.44' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+    <!-- Phone widths only: top bar with the menu button that opens the sidebar drawer -->
+    <header class="mobile-bar">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"></button>
+      <span class="mobile-title">Set to Session<span class="sb-concept-sub">concept prototype</span></span>
+    </header>
+
+    <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <div class="content">
+      <main id="main" tabindex="-1"></main>
+      <footer class="footer" id="footer"></footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <!-- Visit counting: anonymous, no cookies (GoatCounter). Counts page loads, plus each screen change (#/sets, #/events, ...). -->
+  <script>
+    window.addEventListener("hashchange", function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: location.pathname + location.hash });
+      }
+    });
+  </script>
+  <script data-goatcounter="https://maven.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
