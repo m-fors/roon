@@ -1330,7 +1330,7 @@
     main.innerHTML = html;
     renderSelbar();
     bindNewSet();
-    document.title = title + " · Set to Session prototype";
+    document.title = title + " · Sets & Events prototype";
     closeDrawer(false);
     if (!keepScroll) window.scrollTo(0, 0);
   }
