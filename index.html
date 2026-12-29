@@ -133,7 +133,7 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
     <div class="pt"><h3>Who it's for</h3><p>People who believe music is essential, not just background noise.<br>Record collectors, DJs and clubbers, superfans, and those who can't help but read the liner notes are all at home with Roon.</p></div>
     <div class="pt"><h3>The next decade's serious listener</h3><p>They discover music in DJ sets, concerts, and weekly internet shows like John Digweed's <em>Transitions</em>, then struggle to bring it home into a single collection. Releases, tracklists, and Bandcamp purchases live outside any number of players and streaming services. Roon should be the place where that discovery lives.</p></div>
     <div class="pt"><h3>Where it should go</h3><p>Make Roon the home for discovery that starts both inside and outside the app. Keep its own <em>Discover</em> section and features easy to find. Help Radio understand each listener's taste more deeply, on every device they use, and make Roon the place people choose to hear their next favorite song for the first time.</p></div>
-    <div class="pt bets"><h3>Five long-term bets</h3>
+    <div class="pt bets" id="bets"><h3>Five long-term bets</h3>
       <ul>
         <li><b>Everything plays together.</b> RAAT, AirPlay, and Sonos zones grouped and in sync, without friction. Today Roon only groups zones that use the same protocol, which is exactly where whole-home listening breaks down, including in my own home.</li>
         <li><b>A price the next listener can say yes to.</b> Most people who would love Roon don't yet know what it does that their streaming app can't, and at today's price, too many never stay long enough to find out. Part of that is how Roon presents itself; part is the price of admission. I'd work on both: show new listeners what Roon really offers, and test lower-cost paths, measured by trial-to-paid conversion and retention, without devaluing what current members pay for.</li>
@@ -159,13 +159,27 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
 .tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tl li>span{color:var(--acc);font-weight:600;font-size:15px;padding-top:1px}
 .tl li p{margin:0;color:#d6d6dc}
+.lead{color:#fff;font-weight:400;margin:0 0 6px}
+.more summary,.fact summary{cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker,.fact summary::-webkit-details-marker{display:none}
+.more summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--acc);font-weight:600;font-size:15px}
+.more summary:hover{color:#b3b4ff}
+.more summary::after,.fact summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--acc);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.more[open] summary::after,.fact[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.more[open] .c,.more:not([open]) .o{display:none}
+.more .tl{margin-top:6px}
+.fact{border-top:1px solid var(--line)}.fact:last-child{border-bottom:1px solid var(--line)}
+.fact summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 4px 16px 0}
+.facts .fact summary h3{margin:0}.fact summary:hover h3{color:#e6e6ff}
+.tease{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.facts .fact p{margin:0 0 18px}
 .aside{margin-top:14px;color:var(--mute);font-size:15px}
 @media(max-width:720px){.rel{grid-template-columns:1fr}.cover{position:static;max-width:180px}.tl li{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="band" id="work"><div class="wrap">
   <div class="intro">
     <div><div class="kicker">Product work</div><h2>Releases</h2></div>
-    <p>Business-to-business products, not consumer apps: a supplier portal, the compliance engine behind it, and one piece of hardware. Real users, real adoption fights, and years of living with my own decisions.</p>
+    <p>Business-to-business products: a supplier portal, the compliance engine behind it, and one piece of hardware. Real users, real adoption fights, and years of living with my own decisions.</p>
   </div>
 
   <article class="rel">
@@ -173,14 +187,17 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
     <div>
       <h3>From 90-day tester to product owner</h3>
       <div class="meta">Apple Full Material Disclosure platform · co-led redesign, then 51 releases</div>
+      <p class="lead">Roughly 10x faster end-to-end processing and roughly 10x fewer data-quality issues and revision requests.</p>
+      <details class="more" open><summary><span class="c">How it happened</span><span class="o">Show less</span></summary>
       <ul class="tl">
         <li><span>Problem</span><p>Collecting material-compliance data from Apple's supply chain was convoluted, error-prone, and labor-intensive.</p></li>
         <li><span>Users</span><p>About 2,400 people at more than 900 supplier companies collecting and submitting data through the portal, and Apple's compliance team working in both systems. Built and run by a business team of 2 full-time employees and 3–5 contractors, with an IT development and QA team of 3–5 full-time employees and more than a dozen on-site and offshore contractors.</p></li>
         <li><span>What I decided</span><p>Reimagine the process rather than just digitize one that was far from ideal. I co-led the v1.0 redesign alongside the program manager, then prioritized roughly 1,000 fixes and enhancements against engineering capacity and competing user groups. "No" from me usually meant "not yet": high-impact changes were expedited, and lower-priority updates deferred (sometimes indefinitely).</p></li>
         <li><span>What shipped</span><p>After the redesign I led 3 major, 17 minor, and 31 patch releases (51 in total), on cycles from 1–2 weeks to several months. I designed key features, developed processes, and helped solve most of the strategic and urgent problems our team faced over six and a half years. I also wrote and ran the UAT test cases, ensured launch readiness, and authored internal and external release notes for every major and minor release.</p></li>
-        <li><span>Result</span><p>Roughly 10x faster end-to-end processing and roughly 10x fewer data-quality issues and revision requests. Along the way, the system handled data for 30,000+ parts and 100,000+ test reports. I designed the material library and created most of its roughly 20,000 records before launch.</p></li>
+        <li><span>Along the way</span><p>The system handled data for 30,000+ parts and 100,000+ test reports. I designed the material library and created most of its roughly 20,000 records before launch.</p></li>
       </ul>
       <p class="aside">In my first week of testing I filed more issues than any of the 20 other people in the room, and wondered whether they'd let me stay the full three months.</p>
+      </details>
     </div>
   </article>
 
@@ -189,13 +206,15 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
     <div>
       <h3>The material library: metadata that works</h3>
       <div class="meta">Material nomenclature, library, and validation tools</div>
+      <p class="lead">Consistent, reliable material data, and a major share of the roughly 10x drop in data-quality issues. The Roon parallel is obvious to me: get the metadata right and everything downstream improves.</p>
+      <details class="more"><summary><span class="c">How it happened</span><span class="o">Show less</span></summary>
       <ul class="tl">
         <li><span>Problem</span><p>Suppliers named materials however they liked. My favorite repeat offender was "black plastic," declared as nothing but polycarbonate and carbon black.</p></li>
         <li><span>Users</span><p>Supplier submitters, and the Apple reviewers who had to validate and make sense of their data.</p></li>
         <li><span>What I decided</span><p>Stop accepting free-form names. I argued the existing process was unacceptable and designed a system that enforced structured, five-part material names: a top-level category first, which set the four attributes that followed. For plastics, those were exact manufacturer, product name, grade, and color code. All of them had to pass the system's checks before a supplier could submit. Substance-level content came from a separate process we also designed and managed. The trade-off was real: hard to build, and it took significant negotiation and education before suppliers fully adopted and embraced it.</p></li>
         <li><span>What shipped</span><p>A comprehensive material nomenclature and library tool suite, with creation, request, validation, multi-level data merge, and metadata enrichment. Underneath it sits a classification system covering more than half a dozen material types and dozens of sub-types, proprietary and commodity alike, with every name held to the same five-part structure. Settling it took weeks of research, discussion, and negotiation with peers and leadership.</p></li>
-        <li><span>Result</span><p>Consistent, reliable material data, and a major share of the roughly 10x drop in data-quality issues. The Roon parallel is obvious to me: get the metadata right and everything downstream improves.</p></li>
       </ul>
+      </details>
     </div>
   </article>
 
@@ -204,13 +223,15 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
     <div>
       <h3>Test reports, imported once</h3>
       <div class="meta">Automated test-report scanning and reuse</div>
+      <p class="lead">Far more efficient review, far less repeat work, and probably the single biggest contributor to the roughly 10x gains in speed and accuracy.</p>
+      <details class="more"><summary><span class="c">How it happened</span><span class="o">Show less</span></summary>
       <ul class="tl">
         <li><span>Problem</span><p>Suppliers sent test reports as huge compressed folder structures, with piles of data files referenced in spreadsheets, and several parties (including my team) had to review them by hand to confirm compliance. A complex part could come with hundreds of test reports, often more than 1,000, in a single submission.</p></li>
         <li><span>Users</span><p>Every reviewer in the chain, including internal compliance staff, and the vast majority of part and material suppliers.</p></li>
         <li><span>What I decided</span><p>Treat a test report as a reusable, information-rich object, not just a file attachment. Same trade-off as the library: a big change that suppliers had to be convinced to use, and one that was almost universally welcomed once they did.</p></li>
         <li><span>What shipped</span><p>Import a report once; the portal scans it for content and metadata, grades it, then links it to both the relevant library material and the parts containing it, enabling the supplier to reuse it going forward without repeating the process.</p></li>
-        <li><span>Result</span><p>Far more efficient review, far less repeat work, and probably the single biggest contributor to the roughly 10x gains in speed and accuracy.</p></li>
       </ul>
+      </details>
     </div>
   </article>
 
@@ -219,6 +240,8 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
     <div>
       <h3>A fiber-optic cable, shipped</h3>
       <div class="meta">Designed by me, sold through a small, specialized hi-fi component manufacturer</div>
+      <p class="lead">The manufacturer heard the improvement and ordered dozens of units, on multiple occasions, to resell to customers as a premium option.</p>
+      <details class="more"><summary><span class="c">How it happened</span><span class="o">Show less</span></summary>
       <ul class="tl">
         <li><span>Problem</span><p>The manufacturer linked two optical transceivers in its products with standard 1.0 mm plastic fiber, the same kind used in economy TOSLINK cables. It worked, but there was possibly a better option.</p></li>
         <li><span>Users</span><p>The manufacturer and its customers.</p></li>
@@ -226,6 +249,7 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
         <li><span>What shipped</span><p>He heard the improvement and ordered dozens of units, in several lengths, on multiple occasions, to resell as a premium option. Talks for another order are underway.</p></li>
         <li><span>Result</span><p>Judged by ear, not by measurement. That's how the hobby works, and it's also why I'd prefer real data before trusting my ears on a product decision.</p></li>
       </ul>
+      </details>
     </div>
   </article>
 </div></section>
@@ -323,7 +347,8 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .steps span{font-size:12.5px;background:var(--s2);border-radius:3px;padding:2px 7px;color:#d0d0d6}
-.facts{display:grid;gap:18px}
+.facts{display:grid;gap:0}
+@media(min-width:900px) and (min-height:760px){.facts{position:sticky;top:90px}}
 .facts h3{font-size:22px;color:#fff;margin-bottom:6px}
 .facts p{margin:0;color:#d2d2d8}
 @media(max-width:860px){.chain{grid-template-columns:1fr}}
@@ -356,10 +381,10 @@ a{color:var(--acc);text-underline-offset:3px}a:hover{color:#b3b4ff}
       </div>
     </div>
     <div class="facts">
-      <div><h3>Power and noise</h3><p>Every low-voltage DC digital device runs on custom linear regulators fed by lithium-ion battery packs or linear supplies. AC goes through IsoTek, Furman, and AudioQuest conditioners. The network is fiber, end to end. I went USB-cable-free after testing several expensive USB cables (up to $500 a meter) and hearing every one of them make things worse.</p></div>
-      <div><h3>DSP</h3><p>In Roon's DSP engine I upsample to power-of-2 PCM rates up to 384 kHz with smooth, minimum-phase filters. I A/B against DSD256 now and then, but in Roon it sounds worse to me than it did with HQPlayer, and it costs far more processing, so PCM wins (for now). When I had access to a sonicTransporter i9, I ran DSD512 from HQPlayer for more than three years. I also used convolution room correction, which is on hold for now because my filters were built for an earlier room, and rebuilding them is next.</p></div>
-      <div><h3>The room</h3><p>A balcony in a two-story loft, about 12.5 × 16 ft. The open side is behind the speakers, on purpose: it gives the soundstage more depth. I listen standing at the desk, about 4.5 ft from each tweeter (which sounds much better than it looks on paper), or from the couch against the back wall, about 9 ft away. No acoustic treatment for now, since it's a temporary home. At my last place I used a mix of Auralex foam and GIK Acoustics hybrid diffusion/absorption panels.</p></div>
-      <div><h3>Day to day</h3><p>Roon runs whenever I'm doing focused work at the desk, with the macOS app usually filling one of my four displays. Elsewhere in the loft, the iPhone or iPad is the remote, and I stream to the Sonos zones downstairs. I let Radio run when a queue ends and I don't know what to add next. I open Discover when I have no idea what I want to hear (besides something new).</p></div>
+      <details class="fact"><summary><span><h3>Power and noise</h3><span class="tease">Conditioned AC, linear DC, a fiber network, no USB cables</span></span></summary><p>Every low-voltage DC digital device runs on custom linear regulators fed by lithium-ion battery packs or linear supplies. AC goes through IsoTek, Furman, and AudioQuest conditioners. The network is fiber, end to end. I went USB-cable-free after testing several expensive USB cables (up to $500 a meter) and hearing every one of them make things worse.</p></details>
+      <details class="fact"><summary><span><h3>DSP</h3><span class="tease">Upsampling to 384 kHz PCM in Roon's DSP engine</span></span></summary><p>In Roon's DSP engine I upsample to power-of-2 PCM rates up to 384 kHz with smooth, minimum-phase filters. I A/B against DSD256 now and then, but in Roon it sounds worse to me than it did with HQPlayer, and it costs far more processing, so PCM wins (for now). When I had access to a sonicTransporter i9, I ran DSD512 from HQPlayer for more than three years. I also used convolution room correction, which is on hold for now because my filters were built for an earlier room, and rebuilding them is next.</p></details>
+      <details class="fact"><summary><span><h3>The room</h3><span class="tease">A loft balcony setup, intentionally open behind the speakers</span></span></summary><p>A balcony in a two-story loft, about 12.5 × 16 ft. The open side is behind the speakers, on purpose: it gives the soundstage more depth. I listen standing at the desk, about 4.5 ft from each tweeter (which sounds much better than it looks on paper), or from the couch against the back wall, about 9 ft away. No acoustic treatment for now, since it's a temporary home. At my last place I used a mix of Auralex foam and GIK Acoustics hybrid diffusion/absorption panels.</p></details>
+      <details class="fact"><summary><span><h3>Day to day</h3><span class="tease">Roon running when I'm at the desk, or listening elsewhere</span></span></summary><p>Roon runs whenever I'm doing focused work at the desk, with the macOS app usually filling one of my four displays. Elsewhere in the loft, the iPhone or iPad is the remote, and I stream to the Sonos zones downstairs. I let Radio run when a queue ends and I don't know what to add next. I open Discover when I have no idea what I want to hear (besides something new).</p></details>
     </div>
   </div>
 
@@ -534,6 +559,7 @@ const prog=()=>{const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scro
 addEventListener('scroll',prog,{passive:true});prog();
 
 const titles={top:"Music matters. So does its metadata.",why:"Why Roon",work:"Product work",music:"Music",room:"The Listening Room",ai:"Built with AI: Sets and Events",credits:"Experience and contact"};
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
 const npT=document.getElementById('npT'),links=[...document.querySelectorAll('.nav a')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;npT.textContent=titles[id]||'';links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
 Object.keys(titles).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
